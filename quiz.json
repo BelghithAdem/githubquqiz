@@ -1,0 +1,997 @@
+{
+  "title": "Python OOP & Advanced Concepts Quiz",
+  "description": "Expert-level Python questions covering object-oriented design, metaprogramming, and Python internals.",
+  "total": 28,
+  "questions": [
+    {
+      "number": 1,
+      "code": "def spam():\n    class Ham:\n        def eggs(self):\n            print('Hello World')\n    return Ham()\n\nspam().eggs()",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`AttributeError: spam() has no attribute 'eggs'`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "No output",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`Hello World`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "`SyntaxError: invalid syntax`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- Python allows **classes inside functions**.\n- `spam()` returns an **instance of `Ham`**.\n- Calling `.eggs()` on that instance executes the method, printing `\"Hello World\"`.",
+      "answer": "`Hello World`"
+    },
+    {
+      "number": 6,
+      "code": "class X:\n    pass\n\nclass Y:\n    pass\n\nclass Z(X, Y):\n    pass",
+      "prompt": "Select the choices which will return `True`.",
+      "options": [
+        {
+          "order": 1,
+          "text": "`issubclass(Z, (list, X, Y))`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 2,
+          "text": "`issubclass(X, Z) and issubclass(Y, Z)`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`issubclass(Z, X, Y)`",
+          "is_correct": false,
+          "note": "Wrong (`TypeError: issubclass expected 2 arguments, got 3`)"
+        },
+        {
+          "order": 4,
+          "text": "`issubclass(Z, X) and issubclass(Z, Y)`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- `issubclass()` checks whether a class is a subclass of another class (or a tuple of classes).\n- `Z` inherits from both `X` and `Y`, so checks against `X` and `Y` return `True`.\n- `X` and `Y` are **not subclasses** of `Z`, so `issubclass(X, Z)` and `issubclass(Y, Z)` are `False`.\n- `issubclass(Z, X, Y)` is invalid syntax; `issubclass` only accepts **two arguments**: the class and a class or tuple of classes.",
+      "answer": "Options 1 and 4"
+    },
+    {
+      "number": 7,
+      "code": "F = type('Food', (), {'remember2buy': 'spam'})\nE = type('Eggs', (F,), {'remember2buy': 'eggs'})\nG = type('GoodFood', (E, F), {})\n\nprint(F.remember2buy, E.remember2buy, G.remember2buy)",
+      "prompt": "What is the output of the code?",
+      "options": [
+        {
+          "order": 1,
+          "text": "`spam eggs eggs`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 2,
+          "text": "`spam eggs`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`SyntaxError: invalid syntax`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`Food Eggs GoodFood`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 5,
+          "text": "No output",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- `type(name, bases, dict)` dynamically creates classes.\n- `F` has `remember2buy = 'spam'`.\n- `E` inherits from `F` but **overrides** `remember2buy = 'eggs'`.\n- `G` inherits from `(E, F)`; Python uses **MRO (Method Resolution Order)** to determine attribute lookup.\n- According to MRO: `G → E → F`, so `G.remember2buy` comes from `E`, which is `'eggs'`.",
+      "answer": "`spam eggs eggs`"
+    },
+    {
+      "number": 8,
+      "code": "def spam():\n    h = Ham()       # Compile-time error: 'Ham' is not yet defined\n    h.eggs()\n\n    class Ham:      # A class **can** be declared inside a function\n        def eggs(self):\n            print('Hello World')\n    return\n\nspam()",
+      "prompt": "What is the output of the code?",
+      "options": [
+        {
+          "order": 1,
+          "text": "`SyntaxError: invalid syntax`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`Hello World`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`UnboundLocalError: local variable 'Ham' referenced before assignment`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "No output",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- Even though Python **allows classes inside functions**, the class must be defined **before it is used**.\n- In the code above, `h = Ham()` is executed **before** the `Ham` class is defined inside the function.\n- This raises an **`UnboundLocalError`** because Python sees `Ham` as a local variable that hasn’t been assigned yet.",
+      "answer": "`UnboundLocalError: local variable 'Ham' referenced before assignment`"
+    },
+    {
+      "number": 9,
+      "code": "class Spam:\n    __ham = 0\n\n    def __eggs(self):\n        __ham = 100\n        return __ham\n\n    eggs = __eggs\n\ns = Spam()",
+      "prompt": "Which of the option(s) below are valid calls given the code?",
+      "options": [
+        {
+          "order": 1,
+          "text": "`s.__ham`",
+          "is_correct": false,
+          "note": "Wrong (`AttributeError: 'Spam' object has no attribute '__ham'`)"
+        },
+        {
+          "order": 2,
+          "text": "`s.eggs()`",
+          "is_correct": true,
+          "note": "Correct (`s.eggs(): 100`)"
+        },
+        {
+          "order": 3,
+          "text": "`s.__eggs()`",
+          "is_correct": false,
+          "note": "Wrong (`AttributeError: 'Spam' object has no attribute '__eggs'`)"
+        },
+        {
+          "order": 4,
+          "text": "`s._Spam__ham`",
+          "is_correct": true,
+          "note": "Correct (`s._Spam__ham: 0`)"
+        },
+        {
+          "order": 5,
+          "text": "`s._Spam__eggs()`",
+          "is_correct": false,
+          "note": "Wrong (`AttributeError: 'Spam' object has no attribute '_Spam__eggs'`)"
+        }
+      ],
+      "explanation": "- In Python, variables or methods prefixed with double underscores (`__`) are **name-mangled** to prevent accidental access from outside the class.\n- `s.__ham` and `s.__eggs()` are **not accessible directly**.\n- `s.eggs()` works because `eggs` was assigned to the mangled method `__eggs`.\n- Private variables can be accessed using the **name-mangled format**: `_ClassName__variable`, e.g., `s._Spam__ham`.\n- However, **methods cannot be called this way**; `_Spam__eggs()` will raise an error. Use the alias `eggs()` instead.",
+      "answer": "Options 2 and 4"
+    },
+    {
+      "number": 11,
+      "code": "class Eggs:\n    def __init__(self):\n        print('Eggs', end=' ')\n\nclass Ham(Eggs):\n    def __init__(self):\n        print('Ham', end=' ')\n\nclass Spam(Ham):\n    pass\n\ns = Spam()",
+      "prompt": "What is the output of the code?",
+      "options": [
+        {
+          "order": 1,
+          "text": "`Ham Eggs`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`TypeError: __init__() takes 1 positional argument but 0 were given`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`Eggs`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "No output",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 5,
+          "text": "`Ham`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- Python uses **Method Resolution Order (MRO)** to determine which method to execute.\n- The `__init__` method of the first class found in the MRO is called.\n- For `Spam`, the MRO is: `Spam → Ham → Eggs → object`.\n- `Ham.__init__` is executed, which prints `\"Ham\"`.\n- `Eggs.__init__` is **not called automatically** unless explicitly invoked via `super().__init__()`.",
+      "answer": "`Ham`"
+    },
+    {
+      "number": 12,
+      "code": "class Spam:\n    ham = 36\n\nspam = Spam()",
+      "prompt": "Select the choices which will return `True`.",
+      "options": [
+        {
+          "order": 1,
+          "text": "`hasattr(spam, 'ham')`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 2,
+          "text": "`spam.hasattr('ham')`",
+          "is_correct": false,
+          "note": "Wrong (`AttributeError`: instance has no method `hasattr`)"
+        },
+        {
+          "order": 3,
+          "text": "`hasattr(pam, 'ham')`",
+          "is_correct": false,
+          "note": "Wrong (`NameError`: `pam` is not defined)"
+        },
+        {
+          "order": 4,
+          "text": "`hasattr('spam', 'ham')`",
+          "is_correct": false,
+          "note": "Wrong (`'spam'` is a string, not an object with attribute `ham`)"
+        },
+        {
+          "order": 5,
+          "text": "`hasattr('Spam', 'ham')`",
+          "is_correct": false,
+          "note": "Wrong (`'Spam'` is a string, not the class object)"
+        }
+      ],
+      "explanation": "- `hasattr(object, name)` checks whether an **object** has an attribute with the name given as a string.\n- `spam` is an instance of `Spam`, and `ham` is a class attribute, so `hasattr(spam, 'ham')` returns `True`.\n- You **cannot** call `hasattr` as a method of an instance (`spam.hasattr(...)`).\n- Passing undefined variables or string literals instead of an object will raise errors or return `False`.",
+      "answer": "Option 1"
+    },
+    {
+      "number": 16,
+      "code": "class Ham:\n    def __init__(self):\n        print('Ham', end=' ')\n\nclass Eggs:\n    def __init__(self, end=' '):\n        print('Eggs')\n\nclass Spam(Ham, Eggs):\n    pass\n\ns = Spam()",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`Eggs`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`Ham`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 3,
+          "text": "No output",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`Ham Eggs`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- Python uses **Method Resolution Order (MRO)**.\n- `Spam.__mro__` is: `(Spam, Ham, Eggs, object)`\n- The first `__init__` in MRO (`Ham.__init__`) is executed.",
+      "answer": "`Ham`"
+    },
+    {
+      "number": 17,
+      "code": "class Spam:\n    def __init__(self, v):\n        self.ham = v\n        self.__ham = self.ham + 1\n\ns = Spam(100)\nprint(s.ham, s.__ham)",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "Error in Line 6",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 2,
+          "text": "Error in Line 4",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "Error in Line 5",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`100 101`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 5,
+          "text": "Error in Line 3",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- Variables prefixed with `__` are **private** and cannot be accessed directly outside the class.\n- `s.ham` is accessible; `s.__ham` raises an **AttributeError**.",
+      "answer": "Error in Line 6"
+    },
+    {
+      "number": 18,
+      "code": "class MyClass:\n    FOO = 100\n\n    def __init__(self):\n        self.bar = []\n\n    def add(self, p):\n        self.bar.append(p)\n\nd, e = MyClass(), MyClass()\nd.add('spam')\ne.add('ham')\ne.FOO = 200\nMyClass.FOO = 300\n\nprint(d.bar, d.FOO, e.bar, e.FOO)",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`['spam'] 100 ['ham'] 300`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`['spam'] 300 ['ham'] 300`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`['spam'] 100 ['ham'] 200`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "`['spam'] 300 ['ham'] 200`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- `bar` is an **instance attribute**, so `d.bar` and `e.bar` are independent.\n- `FOO` is a **class attribute**, but `e.FOO = 200` creates an **instance attribute**, shadowing the class attribute.\n- `d.FOO` still refers to the class attribute (100 before modification, but class updated to 300).",
+      "answer": "`['spam'] 100 ['ham'] 200`"
+    },
+    {
+      "number": 22,
+      "code": "class X:\n    def spam(self): pass\n\nham = X.spam\nprint(ham.__name__)",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`X.spam`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`ham`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`SyntaxError`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`spam`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- `__name__` returns the **name of the function or method**, not the object or variable.\n- `X.spam.__name__` is `\"spam\"`.",
+      "answer": "`spam`"
+    },
+    {
+      "number": 24,
+      "code": "class Ham:\n    def __init__(self):\n        self.v1 = 1\n\nclass Spam(Ham):\n    def __init__(self):\n        self.v2 = 2\n\ns = Spam()\nprint(s.v1, s.v2)",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`0 2`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "Invalid syntax",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`AttributeError: 'Spam' has no attribute 'v1'`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "`1 2`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- `Spam.__init__` **overrides** `Ham.__init__`.\n- `v1` is never initialized in `Spam`, so accessing `s.v1` raises **AttributeError**.",
+      "answer": "`AttributeError: 'Spam' has no attribute 'v1'`"
+    },
+    {
+      "number": 25,
+      "code": "class Person:\n    name = \"John\"\n    age = 36\n    country = \"USA\"\n\np = Person()",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`p.__dict__`",
+          "is_correct": false,
+          "note": "Wrong (empty dictionary `{}` because class attributes are not in instance dict)"
+        },
+        {
+          "order": 2,
+          "text": "`vars(p)`",
+          "is_correct": false,
+          "note": "Wrong (same reason)"
+        },
+        {
+          "order": 3,
+          "text": "`vars(Person)`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "`Person.__dict__`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- **Instance `__dict__`** only contains attributes assigned to that instance.\n- **Class `__dict__`** contains all class-level attributes and methods.\n- `vars()` works similarly; `vars(Person)` returns the class attribute dictionary.",
+      "answer": "`vars(Person)` or `Person.__dict__`"
+    },
+    {
+      "number": 27,
+      "code": "class Spam:\n    def v0(self):\n        print(\"Line 3:\", __name__)\n\nprint(\"Line 4: \", __name__)\n\ns = Spam()\ns.v0()\n\nprint(\"Line 7: \", s.__class__.__name__)\nprint(\"Line 8: \", Spam.__name__)\n# print(\"Line 9: \", s.__name__)   # ERROR! AttributeError",
+      "prompt": "Select the line number(s) that will print `\"Spam\"`.",
+      "options": [
+        {
+          "order": 1,
+          "text": "Line 9",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "Line 4",
+          "is_correct": false,
+          "note": "Wrong (`\"__main__\"`)"
+        },
+        {
+          "order": 3,
+          "text": "Line 7",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "Line 8",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 5,
+          "text": "Line 3 **Answer:** Lines 7 and 8 ---",
+          "is_correct": false,
+          "note": "Wrong (`\"__main__\"`)"
+        }
+      ],
+      "explanation": "",
+      "answer": ""
+    },
+    {
+      "number": 28,
+      "code": "class A:\n    def __init__(self):\n        pass\n\n    def spam(self):\n        pass\n\n    def ham():  # Missing 'self'\n        return self.spam()  # Unresolved reference 'self'\n\na = A()\nprint(a.ham())",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`<bound method A.ham of <__main__.A object ...>>`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`TypeError: ham() takes 0 positional arguments but 1 was given`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 3,
+          "text": "`None`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`0` **Answer:** TypeError due to missing `self` in method definition. ---",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "",
+      "answer": ""
+    },
+    {
+      "number": 29,
+      "code": "class A:\n    def __init__(self):\n        pass\n\n    def spam(self):\n        pass\n\n    def ham(self):\n        return o.ham()  # o not defined",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "Replace `<CALL spam>` with `self.spam(self)`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "Replace `<CALL ham>` with `a.ham(a)`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 3,
+          "text": "Replace `<CALL spam>` with `self.spam()`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "Replace `<CALL ham>` with `o.ham()` **Answer:** Option 2 ---",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "",
+      "answer": ""
+    },
+    {
+      "number": 31,
+      "code": "class A:\n    def spam(self):\n        return 'A.spam'\n\n    def ham(self):\n        return self.spam()\n\nclass B:\n    def spam(self):\n        return 'B.spam'\n\nclass C(B, A):\n    pass\n\nc = C()\nprint(c.spam(), c.ham())",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`B.spam A.spam`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`B.spam B.spam`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 3,
+          "text": "`A.spam A.spam`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "TypeError",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- MRO: `C.__mro__ = (C, B, A, object)`\n- `c.spam()` calls `B.spam()`\n- `c.ham()` is inherited from `A`, which calls `self.spam()` → resolves to `B.spam()`",
+      "answer": "`B.spam B.spam`"
+    },
+    {
+      "number": 33,
+      "code": "class Foo:\n    bar = 'spam'\n\nf1 = Foo()\nf2 = Foo()\nf2.bar = 'ham'\nFoo.bar = 'eggs'\n\nprint(f1.bar, f2.bar, Foo.bar)",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`eggs eggs eggs`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`spam ham eggs`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 3,
+          "text": "`eggs ham eggs`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "AttributeError",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- `bar` is a **class attribute** initially `'spam'`.\n- `f2.bar = 'ham'` creates an **instance attribute** on `f2`, shadowing the class attribute.\n- `f1.bar` still references the original class attribute `'spam'` until `Foo.bar = 'eggs'` updates it.",
+      "answer": "`spam ham eggs`"
+    },
+    {
+      "number": 34,
+      "code": "class A(object):\n    pass\n\nclass C(A, A):  # Duplicate base class A\n    pass",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`NameError: name 'object' is not defined`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "No output",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`SyntaxError: invalid syntax`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`TypeError: duplicate base class A`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- Python does **not allow duplicate base classes** in a class definition.\n- Declaring `C(A, A)` raises **TypeError**.",
+      "answer": "`TypeError: duplicate base class A`"
+    },
+    {
+      "number": 35,
+      "code": "def foo(self, p):\n    print('Hello', p)\n\nclass Spam:\n    bar = foo\n\ns = Spam()\ns.bar('World')",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`SyntaxError`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`NameError: name 'foo' is not defined`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "No output",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`Hello World`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- Python allows **functions defined outside the class to be assigned as class attributes**.\n- Calling `s.bar('World')` executes `foo(self='World')`, printing `\"Hello World\"`.",
+      "answer": "`Hello World`"
+    },
+    {
+      "number": 36,
+      "code": "class Bar:\n    def __init__(self):\n        self.x = 1\n\nclass Foo(Bar):\n    def __init__(self):\n        super(Spam, self).__init__()  # Replacement needed\n        self.y = 2\n\nf = Foo()\nprint(f.x, f.y)",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`super(Spam, self).__init__()`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 2,
+          "text": "None. All results in AttributeError",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "Blank. Code works without replacement",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`Bar.__init__(self)`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- To call the parent constructor: use either **`super()`** or direct class call.\n- `super(Spam, self).__init__()` or `Bar.__init__(self)` correctly initializes `x`.",
+      "answer": "Options 1 and 4"
+    },
+    {
+      "number": 39,
+      "code": "class Ham:\n    def __init__(self):\n        print(type(self).__name__ + '.__init__()', end=' ')\n        self.update()  # error here if update expects argument\n\n    def update(self):\n        print(type(self).__name__ + '.update()', end=' ')\n\nHam()\nprint(\"***DEBUG: help(Ham.update), \", help(Ham.update))",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`TypeError: update() missing 1 required positional argument 'param'`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 2,
+          "text": "`Ham.__init__() Ham.update(param)`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`Ham.__init__() Ham.update()`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`SyntaxError`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- If `update()` had a required positional argument (commented in code), calling it without arguments raises **TypeError**.\n- Otherwise, `update(self)` works fine.",
+      "answer": "TypeError"
+    },
+    {
+      "number": 41,
+      "code": "class X: pass\nclass Y: pass\nclass Z(X, Y): pass\n\nx, y, z = X(), Y(), Z()",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`isinstance((list, X, Y), z)`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`isinstance(z, X) and isinstance(z, Y)`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 3,
+          "text": "`isinstance(z, X, Y)`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`isinstance(z, (list, X, Y))`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 5,
+          "text": "`isinstance(X, z) and isinstance(Y, z)`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- `isinstance(object, classinfo)` checks if the object is an instance of the type(s).\n- Tuples can be used to check multiple types.",
+      "answer": "Options 2 and 4"
+    },
+    {
+      "number": 42,
+      "code": "class Spam:\n    def __eggs(self):\n        pass\n\n    eggs = __eggs\n    __ham, ham = '__ham', 'ham'\n\ns = Spam()\n# INSERT CODE HERE",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`print(s.__module__)`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 2,
+          "text": "`print(__module__)`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`print(Spam.__module__)`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "`print(\"s.__Spam_eggs.__module__\")`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 5,
+          "text": "`print(s.ham.__module__)`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 6,
+          "text": "`print(\"s.eggs.__module__\")`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- `__module__` is an **attribute of the class**, accessible via instance or class.\n- Strings or undefined variables do **not** have `__module__`.",
+      "answer": "Options 1, 3, 4, 6"
+    },
+    {
+      "number": 43,
+      "code": "class Spam:\n    def foo(self):\n        print('Super Spam')\n\nclass Ham:\n    def foo(self):\n        print('Super Ham')\n\nclass Eggs(Spam, Ham):\n    def foo(self):\n        super().foo()\n\ne = Eggs()\ne.foo()",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`Super Ham Super Spam`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`Super Spam`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 3,
+          "text": "`Super Ham`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "No output",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 5,
+          "text": "`Super Spam Super Ham`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- `Eggs` inherits from `Spam` first, then `Ham`.\n- `super().foo()` calls the **next method in the MRO**, which is `Spam.foo()`.",
+      "answer": "`Super Spam`"
+    },
+    {
+      "number": 46,
+      "code": "class Spam:\n    HAM = 1\n\n    def __init__(self, v=2):\n        self.v = v + Spam.HAM\n        Spam.HAM += 1\n\na = Spam()\nb = Spam(3)\n\nprint(a.v, b.v)",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`TypeError: __init__() missing 1 required positional argument: 'v'`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`3 4`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`3 5`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "`3 3`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- `a = Spam()` → default `v=2`; `self.v = 2 + 1 = 3`\n- `Spam.HAM` increments to 2.\n- `b = Spam(3)` → `self.v = 3 + 2 = 5`",
+      "answer": "`3 5`"
+    },
+    {
+      "number": 47,
+      "code": "class Ham:\n    v = 1\n    def v0(self):\n        return self.v\n\nclass Spam(Ham):\n    v = 2\n\ns = Spam()\nh = Ham()\n\nprint(s.v0(), h.v0())",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`2 2`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`AttributeError: 'Spam' object has no attribute 'v0'`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`1 1`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 4,
+          "text": "`2 1`",
+          "is_correct": true,
+          "note": "Correct"
+        }
+      ],
+      "explanation": "- `s.v0()` returns `self.v` from the **instance’s class**, which is `Spam.v = 2`.\n- `h.v0()` returns `Ham.v = 1`.",
+      "answer": "`2 1`"
+    },
+    {
+      "number": 49,
+      "code": "class Spam:\n    pass\n\nhasattr(Spam(), 'ham')",
+      "prompt": "",
+      "options": [
+        {
+          "order": 1,
+          "text": "`SyntaxError: Invalid Syntax`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 2,
+          "text": "`TypeError: hasattr(): attribute must be type`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 3,
+          "text": "`False`",
+          "is_correct": true,
+          "note": "Correct"
+        },
+        {
+          "order": 4,
+          "text": "`AttributeError: 'Spam' object has no attribute 'ham'`",
+          "is_correct": false,
+          "note": "Wrong"
+        },
+        {
+          "order": 5,
+          "text": "`NameError: name 'hasattr' is not defined`",
+          "is_correct": false,
+          "note": "Wrong"
+        }
+      ],
+      "explanation": "- `hasattr(object, 'attribute')` returns **True/False** depending on whether the object has that attribute.\n- `Spam()` has **no attribute `'ham'`**, so it returns `False`.",
+      "answer": "`False`"
+    }
+  ]
+}

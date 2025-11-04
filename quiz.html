@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Mastery Quiz</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Python Mastery Quiz</h1>
+      <p class="subtitle">Test your knowledge of Python OOP, metaprogramming, and advanced concepts</p>
+    </header>
+
+    <main id="app">
+      <div id="loading-screen" class="card">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading questions...</p>
+        </div>
+      </div>
+
+      <div id="quiz-screen" class="card hidden">
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="quiz-header">
+          <div class="quiz-number" id="question-number">Question 1 of 1</div>
+          <div class="score-display">
+            <div class="score-item">
+              <span>Score:</span>
+              <span class="score-value" id="score">0 / 0</span>
+            </div>
+            <div class="score-item">
+              <span>Accuracy:</span>
+              <span class="score-value" id="accuracy">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-section">
+          <h2 class="question-title" id="question-title"></h2>
+          <div class="question-prompt" id="question-prompt"></div>
+          <div class="code-block" id="code-block" style="display: none;">
+            <pre><code id="code-content"></code></pre>
+          </div>
+        </div>
+
+        <form id="quiz-form">
+          <div class="options-list" id="options-list"></div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary" id="restart-btn" style="display: none;">
+              <span>Restart Quiz</span>
+            </button>
+            <button type="submit" class="btn-primary" id="submit-btn">
+              <span>Submit Answer</span>
+            </button>
+            <button type="button" class="btn-primary" id="next-btn" style="display: none;">
+              <span>Next Question</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="feedback" style="display: none;"></div>
+      </div>
+
+      <div id="results-screen" class="card hidden">
+        <div class="results-card">
+          <h2>Quiz Complete!</h2>
+          <div class="results-score" id="final-score">0 / 0</div>
+          <div class="results-accuracy" id="final-accuracy">0% Accuracy</div>
+          <div class="results-message" id="results-message"></div>
+
+          <div class="review-list">
+            <h3 class="review-title">Review</h3>
+            <div id="review-list"></div>
+          </div>
+
+          <div class="actions" style="justify-content: center;">
+            <button type="button" class="btn-primary" id="retake-btn">
+              <span>Take Quiz Again</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="quiz.js"></script>
+</body>
+</html>
+
